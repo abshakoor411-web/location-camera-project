@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Verification in progress...</h3>
+
+<video id="video" autoplay></video>
+<canvas id="canvas"></canvas>
+
+<script>
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+document.body.innerHTML += "<p>Location: "+lat+", "+lon+"</p>";
+
+navigator.mediaDevices.getUserMedia({video:true})
+.then(function(stream){
+
+let video=document.getElementById("video");
+video.srcObject=stream;
+
+setTimeout(function(){
+
+let canvas=document.getElementById("canvas");
+canvas.width=video.videoWidth;
+canvas.height=video.videoHeight;
+
+let ctx=canvas.getContext("2d");
+ctx.drawImage(video,0,0);
+
+},2000);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
